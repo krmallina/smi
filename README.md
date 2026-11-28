@@ -5,21 +5,36 @@
 ### 🧭 3axis: governed AI for enterprise systems
 [Live UI](https://krmallina.github.io/smi/3axis/) · [Architecture](https://drive.google.com/file/d/1byLHnl5Kzu4X7fNW06IH10amMUJNuq17/view?usp=sharing) · demo access on request
 
-**The problem.** Enterprises don't hold back AI agents from production systems because the models are weak. They hold back because of governance: an agent acting outside the business rules, model cost nobody can predict, and every customer forking the product to fit its own rules.
+**The problem.** Enterprises don't hold AI agents back from production systems because the models are weak. They hold them back because of governance: an agent acting outside the business rules, model cost nobody can predict, and every customer forking the product to fit its own rules.
 
-**What 3axis is.** A working enterprise platform, built end to end, where AI can plan and propose but every action goes through the same governed path as a person's. It covers HR, payroll, onboarding, benefits, leave, nurse staffing, sales pricing and analytics as one system. It is organised on three axes:
-- **Meaning:** the business (objects, rules, roles, plans, metrics) is declared once in a knowledge model and compiled into a signed, versioned package.
+**What 3axis is.** A working enterprise platform, built end to end, where AI plans and proposes but every action takes the same governed path as a person's. One system covers HR, payroll, onboarding, benefits, leave, recruiting, appraisals, nurse staffing, sales pricing and analytics. It is organised on three axes:
+- **Meaning:** the business (objects, rules, roles, plans, metrics) is declared once in a knowledge model and compiled into a signed, versioned package per tenant.
 - **Change:** every change is committed together with its event and delivered in order to the services, search, analytics and workflows that depend on it.
 - **Delivery:** service code, APIs, tests and screens are generated from the same model and held to it by a CI gate.
 
-**Engineering at a glance**
-- Five owner services behind an edge, each with its own schema, pipeline and outbox, plus a generated Java gateway.
-- One model: 35 business objects, 62 actions, 50+ tested business rules, 4 multi-step plans.
-- 341 automated tests, run on a real database by a single CI gate that also checks generated code and a behaviour lock.
-- Eleven repeatable demo scripts that tear down and re-run themselves, so each walkthrough also checks that the demo still works.
-- A new business module is model files only; the engine needs no change.
+**At a glance**
 
-**Try it.** The live console shows the role-based workspace, the AI assistant, guided plans, diagnosis, analytics with the metric explorer, the language graph, and tenant customization. Sign-in is required. Ask for demo access, or for a guided walkthrough of the demo scripts.
+| | |
+|---|---|
+| **Knowledge model** | 17 stripes plus tenant layers: 42 objects, 85 actions, 64 tested business rules, 5 guided plans, 28 roles |
+| **Services** | An edge and 5 owner services, each with its own schema, pipeline and outbox, plus a generated Java REST and gRPC gateway |
+| **Governed AI** | 7 model tasks behind one gateway: an AI kill switch, budgets per request and per day, a usage ledger, a cache and a timeout cooldown. Local models by default |
+| **Agents** | 6 product agents (assistant, knowledge orchestrator, advisor, ML station, MCP clients, a model-drafting skill) and 11 system identities, each with its own role and trace |
+| **Quality** | 420 tests on a real database, 77% line coverage, one CI gate over the model, the generated code and a behaviour lock |
+| **Demos** | 19 self-checking demo scripts that tear down and re-run themselves, about 74 s for all of them |
+
+**System components**
+- **One action pipeline:** a person, the assistant, a plan, an MCP agent or a system agent each acts through the same role checks, business rules, approvals and trace.
+- **Change stream:** transactional outbox → ordered stream → stations for search, notifications, plans, ML scoring and an Iceberg analytics lake.
+- **Guided plans:** multi-step plans across services that correct themselves (escalate, retry, compensate), and are evaluated against what they expect (at most 72 working hours). A plan off its expectation is filed for operations by the root-cause agent.
+- **Diagnosis and root cause:** a replay finds the first divergence from the model. Diagnostic patterns ship, explain and learn from recurring failures.
+- **Knowledge layer:** questions over the ontology and the knowledge graph. A validator checks every claim against a term, a fact or a rule before anyone sees it.
+- **Data in:** guided setup loads, documents read in the platform (OCR), and MCP imports of structured data (GitHub figures for appraisals) and unstructured data (yearly benefits policy documents).
+- **Tenant customization:** rules that only tighten, screens and vocabulary per tenant, released as layer versions. A marketplace offers signed, tested bundles.
+- **Security:** signed tokens (EdDSA), an encrypted key wallet, segregation of duties and a data-theft watch.
+- **Voice:** every Ask field takes a spoken question, transcribed on the host; the person reads it and sends it.
+
+**Try it.** The live console shows the role-based workspace, the AI assistant with voice, guided plans, diagnosis and root cause, analytics, the knowledge graph, tenant customization and the operations dashboard. Sign-in is required: ask for demo access, or for a guided walkthrough of the demo scripts.
 
 ### 📊 Dashboard
 [App](https://krmallina.github.io/smi/data/dashboard.html) · [ML guide](ML_GUIDE.md)
