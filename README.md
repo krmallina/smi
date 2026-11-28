@@ -13,8 +13,8 @@
 - **Delivery:** service code, APIs, tests and screens are generated from the same model and held to it by a CI gate.
 
 <a id="demo-walkthrough"></a>
-<details>
-<summary><h3>🎬 Demo walkthrough</h3></summary>
+
+#### 🎬 Demo walkthrough
 
 A guided tour of the [live console](https://krmallina.github.io/smi/3axis/) for a presenter. It takes 30–40
 minutes. You sign in once, as the implementation consultant **Hana Ito**, and act as other people through
@@ -26,7 +26,7 @@ behalf.
 - **Working as** (top right) switches people. A banner shows whom you are acting as, with **Back to Hana Ito**.
 - Each **Ask** field has a mic button: you can speak the question, then read it and press Ask.
 
-#### Part 1: other people's view, through delegation
+##### Part 1: other people's view, through delegation
 
 **1. Sales VP: Ask Analytics**
 1. **Working as** → *sales vp* → **Vera Moss**.
@@ -52,7 +52,7 @@ behalf.
 **3. Back to Hana**
 Press **Back to Hana Ito** in the banner.
 
-#### Part 2: the AI services, as Hana
+##### Part 2: the AI services, as Hana
 
 **4. AI Services → Knowledge Graph**
 1. Ask: *What happens if we close department 30?*
@@ -83,7 +83,7 @@ only a model that passes its quality gate can be activated.
      model, and where each value came from).
    - **Last 25 setup checks, test runs and root-cause analyses**: open a root-cause analysis.
 
-#### Part 3: configuration
+##### Part 3: configuration
 
 **8. Configuration → Data Load**
 At **1. Business requirements**, press **Skip: choose objects myself**. **2. Plan** lists the setup objects in load
@@ -103,7 +103,7 @@ Select **Employee**. Show its **Relations**, the **Product words** (fixed), and 
 The assistant's flows: each step an agent may take. A flow is checked so that every action is simulated and
 confirmed first.
 
-#### Part 4: the demo scripts
+##### Part 4: the demo scripts
 
 **12. Configuration → Demo Scripts**
 Each script tears down its previous run, runs every step as the right person through delegation, and checks what
@@ -122,7 +122,7 @@ they tick off:
 10. Root cause from a domain failure back to the setup data
 11. Simulation: what would happen, with nothing written
 
-#### Part 5: what happened
+##### Part 5: what happened
 
 **13. Plans and Operations**
 - **Plans**: the plans the scripts started, each with its timeline (steps side by side ran in parallel) and its
@@ -133,8 +133,6 @@ they tick off:
 
 > **Close:** every step today, by a person, the assistant, a plan or an agent, went through the same governed path,
 > under the person's own role, with a trace.
-
-</details>
 
 **At a glance**
 
