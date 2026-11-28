@@ -12,32 +12,8 @@
 - **Change:** every change is committed together with its event and delivered in order to the services, search, analytics and workflows that depend on it.
 - **Delivery:** service code, APIs, tests and screens are generated from the same model and held to it by a CI gate.
 
-**At a glance**
-
-| | |
-|---|---|
-| **Knowledge model** | 17 stripes plus tenant layers: 42 objects, 85 actions, 64 tested business rules, 5 guided plans, 28 roles |
-| **Services** | An edge and 5 owner services, each with its own schema, pipeline and outbox, plus a generated Java REST and gRPC gateway |
-| **Governed AI** | 7 model tasks behind one gateway: an AI kill switch, budgets per request and per day, a usage ledger, a cache and a timeout cooldown. Local models by default |
-| **Agents** | 6 product agents (assistant, knowledge orchestrator, advisor, ML station, MCP clients, a model-drafting skill) and 11 system identities, each with its own role and trace |
-| **Quality** | 420 tests on a real database, 77% line coverage, one CI gate over the model, the generated code and a behaviour lock |
-| **Demos** | 19 self-checking demo scripts that tear down and re-run themselves, about 74 s for all of them |
-
-**System components**
-- **One action pipeline:** a person, the assistant, a plan, an MCP agent or a system agent each acts through the same role checks, business rules, approvals and trace.
-- **Change stream:** transactional outbox → ordered stream → stations for search, notifications, plans, ML scoring and an Iceberg analytics lake.
-- **Guided plans:** multi-step plans across services that correct themselves (escalate, retry, compensate), and are evaluated against what they expect (at most 72 working hours). A plan off its expectation is filed for operations by the root-cause agent.
-- **Diagnosis and root cause:** a replay finds the first divergence from the model. Diagnostic patterns ship, explain and learn from recurring failures.
-- **Knowledge layer:** questions over the ontology and the knowledge graph. A validator checks every claim against a term, a fact or a rule before anyone sees it.
-- **Data in:** guided setup loads, documents read in the platform (OCR), and MCP imports of structured data (GitHub figures for appraisals) and unstructured data (yearly benefits policy documents).
-- **Tenant customization:** rules that only tighten, screens and vocabulary per tenant, released as layer versions. A marketplace offers signed, tested bundles.
-- **Security:** signed tokens (EdDSA), an encrypted key wallet, segregation of duties and a data-theft watch.
-- **Voice:** every Ask field takes a spoken question, transcribed on the host; the person reads it and sends it.
-
-**Try it.** The live console shows the role-based workspace, the AI assistant with voice, guided plans, diagnosis and root cause, analytics, the knowledge graph, tenant customization and the operations dashboard. Sign-in is required: ask for demo access, or for a guided walkthrough of the demo scripts.
-
 <details>
-<summary><b>Demo walkthrough</b>: a 30–40 minute guided tour of the live console for a presenter (click to expand)</summary>
+<summary><h3>🎬 Demo walkthrough <sub>▶ click to show / hide</sub></h3></summary>
 
 A guided tour of the [live console](https://krmallina.github.io/smi/3axis/) for a presenter. It takes 30–40
 minutes. You sign in once, as the implementation consultant **Hana Ito**, and act as other people through
@@ -48,7 +24,6 @@ behalf.
 - Sign in with the demo account you were given for Hana Ito (ask for demo access).
 - **Working as** (top right) switches people. A banner shows whom you are acting as, with **Back to Hana Ito**.
 - Each **Ask** field has a mic button: you can speak the question, then read it and press Ask.
-
 
 #### Part 1: other people's view, through delegation
 
@@ -75,7 +50,6 @@ behalf.
 
 **3. Back to Hana**
 Press **Back to Hana Ito** in the banner.
-
 
 #### Part 2: the AI services, as Hana
 
@@ -108,7 +82,6 @@ only a model that passes its quality gate can be activated.
      model, and where each value came from).
    - **Last 25 setup checks, test runs and root-cause analyses**: open a root-cause analysis.
 
-
 #### Part 3: configuration
 
 **8. Configuration → Data Load**
@@ -129,7 +102,6 @@ Select **Employee**. Show its **Relations**, the **Product words** (fixed), and 
 The assistant's flows: each step an agent may take. A flow is checked so that every action is simulated and
 confirmed first.
 
-
 #### Part 4: the demo scripts
 
 **12. Configuration → Demo Scripts**
@@ -149,7 +121,6 @@ they tick off:
 10. Root cause from a domain failure back to the setup data
 11. Simulation: what would happen, with nothing written
 
-
 #### Part 5: what happened
 
 **13. Plans and Operations**
@@ -164,15 +135,45 @@ they tick off:
 
 </details>
 
+**At a glance**
+
+| | |
+|---|---|
+| **Knowledge model** | 17 stripes plus tenant layers: 42 objects, 85 actions, 64 tested business rules, 5 guided plans, 28 roles |
+| **Services** | An edge and 5 owner services, each with its own schema, pipeline and outbox, plus a generated Java REST and gRPC gateway |
+| **Governed AI** | 7 model tasks behind one gateway: an AI kill switch, budgets per request and per day, a usage ledger, a cache and a timeout cooldown. Local models by default |
+| **Agents** | 6 product agents (assistant, knowledge orchestrator, advisor, ML station, MCP clients, a model-drafting skill) and 11 system identities, each with its own role and trace |
+| **Quality** | 420 tests on a real database, 77% line coverage, one CI gate over the model, the generated code and a behaviour lock |
+| **Demos** | 19 self-checking demo scripts that tear down and re-run themselves, about 74 s for all of them |
+
+**System components**
+- **One action pipeline:** a person, the assistant, a plan, an MCP agent or a system agent each acts through the same role checks, business rules, approvals and trace.
+- **Change stream:** transactional outbox → ordered stream → stations for search, notifications, plans, ML scoring and an Iceberg analytics lake.
+- **Guided plans:** multi-step plans across services that correct themselves (escalate, retry, compensate), and are evaluated against what they expect (at most 72 working hours). A plan off its expectation is filed for operations by the root-cause agent.
+- **Diagnosis and root cause:** a replay finds the first divergence from the model. Diagnostic patterns ship, explain and learn from recurring failures.
+- **Knowledge layer:** questions over the ontology and the knowledge graph. A validator checks every claim against a term, a fact or a rule before anyone sees it.
+- **Data in:** guided setup loads, documents read in the platform (OCR), and MCP imports of structured data (GitHub figures for appraisals) and unstructured data (yearly benefits policy documents).
+- **Tenant customization:** rules that only tighten, screens and vocabulary per tenant, released as layer versions. A marketplace offers signed, tested bundles.
+- **Security:** signed tokens (EdDSA), an encrypted key wallet, segregation of duties and a data-theft watch.
+- **Voice:** every Ask field takes a spoken question, transcribed on the host; the person reads it and sends it.
+
+**Try it.** The live console shows the role-based workspace, the AI assistant with voice, guided plans, diagnosis and root cause, analytics, the knowledge graph, tenant customization and the operations dashboard. Sign-in is required: ask for demo access, or for a guided walkthrough of the demo scripts.
+
+---
+
 ### 📊 Dashboard
 [App](https://krmallina.github.io/smi/data/dashboard.html) · [ML guide](ML_GUIDE.md)
 
 Stock and ETF dashboard with alerts, ML breakout and crash predictions, technical and fundamental indicators, trade setups and options hints. It refreshes about every 20 minutes during US market hours.
 
+---
+
 ### 📈 Summary
 [App](https://krmallina.github.io/smi/data/summary.html)
 
 One sortable table of daily, weekly and monthly signals, trends and a consensus call for each ticker.
+
+---
 
 ## Dashboard and Summary features
 ## Machine Learning Integration
@@ -246,6 +247,9 @@ For every ticker with BUY or SHORT signals, the card view displays actionable tr
 - 📊 **Risk/Reward Summary**: Visual ratio display (e.g., "5.2% / 10.5% (1:2)")
 
 **Example Display:**
+<details>
+<summary>Show example</summary>
+
 ```
 🟢 TRADE SETUP (LONG - BUY)
 Entry:      $188.81    Current
@@ -254,6 +258,8 @@ Target:     $208.58    +10.5%
 ─────────────────────────────────
 Risk/Reward: 5.2% / 10.5% (1:2)
 ```
+
+</details>
 
 **Features:**
 - Automatically shown for all tickers with active BUY/SHORT signals
@@ -352,9 +358,14 @@ Inter-strategy agreement analysis for actionable signals:
 Helps filter low-quality signals and focus on high-probability setups. Only BUY, SHORT, and SELL signals are scored.
 
 Set strategy via environment variable:
+<details>
+<summary>Show commands</summary>
+
 ```bash
 export TRADING_STRATEGY=bb_ichimoku  # bb, rsi, macd, ichimoku, combined, bb_ichimoku
 ```
+
+</details>
 
 ### 🔍 Advanced Filtering
 Interactive filter chips for quick analysis:
@@ -623,6 +634,9 @@ Alert banner displays at top with color-coded hearts:
 
 ## Installation
 
+<details>
+<summary>Show commands</summary>
+
 ```bash
 # Clone the repository
 git clone <repository-url>
@@ -631,6 +645,8 @@ cd smi
 # Install dependencies
 pip install -r requirements.txt
 ```
+
+</details>
 
 ## ML Model Training & Automation
 
@@ -653,6 +669,9 @@ The ML system features **enterprise-grade code quality** with intelligent data c
 
 Train the ML model on your ticker data with professional logging:
 
+<details>
+<summary>Show commands</summary>
+
 ```bash
 # Quiet mode (default) - clean output for automation
 python3 ml_predictor.py
@@ -663,6 +682,8 @@ python3 ml_predictor.py --verbose
 # Help
 python3 ml_predictor.py --help
 ```
+
+</details>
 
 **Advanced Training Features:**
 - **Stratified Sampling**: Balanced class distribution for better model performance
@@ -718,6 +739,9 @@ The `mlbuild.yml` GitHub Actions workflow automatically retrains the ML model **
 
 ### Quick Start
 
+<details>
+<summary>Show commands</summary>
+
 ```bash
 # 1. Train ML model (first time setup - takes ~10-15 min)
 python3 ml_predictor.py
@@ -729,7 +753,12 @@ python3 stocks.py
 python3 stocks.py data/tickers.csv
 ```
 
+</details>
+
 ### ML Training Options
+
+<details>
+<summary>Show commands</summary>
 
 ```bash
 # Quiet mode (default) - clean output
@@ -742,7 +771,12 @@ python3 ml_predictor.py --verbose
 python3 ml_predictor.py --help
 ```
 
+</details>
+
 ### Running with Custom Trading Strategy
+
+<details>
+<summary>Show commands</summary>
 
 ```bash
 # Set trading strategy (default: bb_ichimoku)
@@ -751,6 +785,8 @@ python3 stocks.py data/tickers.csv
 
 # Available strategies: bb, rsi, macd, ichimoku, combined, bb_ichimoku
 ```
+
+</details>
 
 ### Step-by-Step Instructions
 
@@ -804,29 +840,47 @@ The script generates:
 
 ### Ticker File Format
 `data/tickers.csv` - One ticker per line (newline or comma-separated):
+<details>
+<summary>Show example</summary>
+
 ```
 AAPL
 MSFT
 GOOGL
 ```
 
+</details>
+
 ## Configuration
 
 Customize trading strategies and risk management via environment variables:
 
 ### Trading Strategy Selection
+<details>
+<summary>Show commands</summary>
+
 ```bash
 export TRADING_STRATEGY=bb_ichimoku  # bb, rsi, macd, ichimoku, combined, bb_ichimoku
 ```
 
+</details>
+
 ### Bollinger Bands Configuration
+<details>
+<summary>Show commands</summary>
+
 ```bash
 export BB_BUY_THRESHOLD=10          # Buy below this BB% (default: 10)
 export BB_SHORT_THRESHOLD=90        # Short above this BB% (default: 90)
 export BB_SELL_THRESHOLD=85         # Sell threshold for reversal detection (default: 85)
 ```
 
+</details>
+
 ### RSI Configuration
+<details>
+<summary>Show commands</summary>
+
 ```bash
 export RSI_OVERSOLD=30              # Oversold threshold (default: 30)
 export RSI_OVERBOUGHT=70            # Overbought threshold (default: 70)
@@ -834,18 +888,33 @@ export RSI_EXTREME_OVERSOLD=20      # Extreme oversold (default: 20)
 export RSI_EXTREME_OVERBOUGHT=80    # Extreme overbought (default: 80)
 ```
 
+</details>
+
 ### MACD Configuration
+<details>
+<summary>Show commands</summary>
+
 ```bash
 export MACD_PERIOD=150              # Historical data period in days (default: 150, range: 50-150)
 ```
 
+</details>
+
 ### Ichimoku Configuration
+<details>
+<summary>Show commands</summary>
+
 ```bash
 export ICHIMOKU_VOL_FILTER=0        # Min volume filter (default: 0 = disabled)
 export ICHIMOKU_PRICE_FILTER=0      # Min price filter (default: 0 = disabled)
 ```
 
+</details>
+
 ### Combined Strategy Weights
+<details>
+<summary>Show commands</summary>
+
 ```bash
 export WEIGHT_ICHIMOKU=1.5          # Ichimoku weight (default: 1.5)
 export WEIGHT_MACD=1.2              # MACD weight (default: 1.2)
@@ -854,7 +923,12 @@ export WEIGHT_RSI=0.8               # RSI weight (default: 0.8)
 export COMBINED_THRESHOLD=2.0       # Threshold for signals (default: 2.0)
 ```
 
+</details>
+
 ### BB+Ichimoku Mode
+<details>
+<summary>Show commands</summary>
+
 ```bash
 export BB_ICHIMOKU_MODE=CONFIRM     # OR | AND | CONFIRM (default: CONFIRM)
 # OR: Either BB or Ichimoku (aggressive)
@@ -862,16 +936,28 @@ export BB_ICHIMOKU_MODE=CONFIRM     # OR | AND | CONFIRM (default: CONFIRM)
 # CONFIRM: BB primary with Ichimoku confirmation (balanced)
 ```
 
+</details>
+
 ### Trend Prediction
+<details>
+<summary>Show commands</summary>
+
 ```bash
 export TREND_MOMENTUM_THRESHOLD=2.5  # Threshold for trend signal (default: 2.5)
 ```
 
+</details>
+
 ### Risk Management & Trade Setup
+<details>
+<summary>Show commands</summary>
+
 ```bash
 export ATR_STOP_MULTIPLIER=2.0      # ATR multiplier for stop loss (default: 2.0)
 export RISK_PER_TRADE=2.0           # % of account to risk per trade (default: 2.0)
 ```
+
+</details>
 
 **Trade Setup Calculation:**
 - Stop Loss = Entry Price ± (ATR × ATR_STOP_MULTIPLIER)
@@ -913,6 +999,9 @@ Create `data/alerts.json` to define custom alert conditions for specific tickers
    - `short` - Alert on SHORT signals from active strategy
 
 **Example `data/alerts.json`:**
+<details>
+<summary>Show JSON</summary>
+
 ```json
 [
   {
@@ -961,3 +1050,5 @@ Create `data/alerts.json` to define custom alert conditions for specific tickers
   }
 ]
 ```
+
+</details>
