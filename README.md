@@ -3,7 +3,7 @@
 ## Projects
 
 ### 🧭 3axis: governed AI for enterprise systems
-[Live UI](https://krmallina.github.io/smi/3axis/) · [Architecture](https://drive.google.com/file/d/1byLHnl5Kzu4X7fNW06IH10amMUJNuq17/view?usp=sharing) · demo access on request
+[Live UI](https://krmallina.github.io/smi/3axis/) · [Demo walkthrough](3AXIS_DEMO.md) · [Architecture](https://drive.google.com/file/d/1byLHnl5Kzu4X7fNW06IH10amMUJNuq17/view?usp=sharing) · demo access on request
 
 **The problem.** Enterprises don't hold AI agents back from production systems because the models are weak. They hold them back because of governance: an agent acting outside the business rules, model cost nobody can predict, and every customer forking the product to fit its own rules.
 
