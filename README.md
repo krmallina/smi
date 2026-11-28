@@ -2,7 +2,7 @@
 
 ## Projects
 
-### 🧭 3axis: governed AI for enterprise systems
+### 1. 🧭 3axis: governed AI for enterprise systems
 [Live UI](https://krmallina.github.io/smi/3axis/) · [Demo walkthrough](#demo-walkthrough) · [Architecture](https://drive.google.com/file/d/1byLHnl5Kzu4X7fNW06IH10amMUJNuq17/view?usp=sharing) · demo access on request
 
 **The problem.** Enterprises don't hold AI agents back from production systems because the models are weak. They hold them back because of governance: an agent acting outside the business rules, model cost nobody can predict, and every customer forking the product to fit its own rules.
@@ -14,7 +14,7 @@
 
 <a id="demo-walkthrough"></a>
 <details>
-<summary><h3>🎬 Demo walkthrough <sub>▶ click to show / hide</sub></h3></summary>
+<summary><h3>🎬 Demo walkthrough</h3></summary>
 
 A guided tour of the [live console](https://krmallina.github.io/smi/3axis/) for a presenter. It takes 30–40
 minutes. You sign in once, as the implementation consultant **Hana Ito**, and act as other people through
@@ -162,14 +162,14 @@ they tick off:
 
 ---
 
-### 📊 Dashboard
+### 2. 📊 Dashboard
 [App](https://krmallina.github.io/smi/data/dashboard.html) · [ML guide](ML_GUIDE.md)
 
 Stock and ETF dashboard with alerts, ML breakout and crash predictions, technical and fundamental indicators, trade setups and options hints. It refreshes about every 20 minutes during US market hours.
 
 ---
 
-### 📈 Summary
+### 3. 📈 Summary
 [App](https://krmallina.github.io/smi/data/summary.html)
 
 One sortable table of daily, weekly and monthly signals, trends and a consensus call for each ticker.
