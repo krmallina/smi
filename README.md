@@ -142,6 +142,8 @@ STEP 12  Configuration → Demo Scripts
    9. Guided setup load: design review, test run, approval and load
    10. Root cause from a domain failure back to the setup data
    11. Simulation: what would happen, with nothing written
+   12. Segregation of duties and SOX controls: no one approves their own request, and every step is on the record
+   13. Personal data under GDPR-style controls, and how far the assistant may act on it
 
 ========================================================================
 PART 5: WHAT HAPPENED
@@ -167,8 +169,9 @@ STEP 13  Plans and Operations
 | **Services** | An edge and 5 owner services, each with its own schema, pipeline and outbox, plus a generated Java REST and gRPC gateway |
 | **Governed AI** | 7 model tasks behind one gateway: an AI kill switch, budgets per request and per day, a usage ledger, a cache and a timeout cooldown. Local models by default |
 | **Agents** | 6 product agents (assistant, knowledge orchestrator, advisor, ML station, MCP clients, a model-drafting skill) and 11 system identities, each with its own role and trace |
-| **Quality** | 420 tests on a real database, 77% line coverage, one CI gate over the model, the generated code and a behaviour lock |
-| **Demos** | 19 self-checking demo scripts that tear down and re-run themselves, about 74 s for all of them |
+| **Quality** | 422 tests on a real database, 77% line coverage, one CI gate over the model, the generated code and a behaviour lock |
+| **Compliance** | Segregation of duties enforced when a decision is made, even through delegation; a SOX-ready audit trail per request (actor, on whose behalf, rules, model version); access reviews with conflicting-role checks; personal data classified per field, masked by role in the database, never sent to a model where declared |
+| **Demos** | 21 self-checking demo scripts that tear down and re-run themselves, about 76 s for all of them |
 
 **System components**
 - **One action pipeline:** a person, the assistant, a plan, an MCP agent or a system agent each acts through the same role checks, business rules, approvals and trace.
@@ -178,10 +181,12 @@ STEP 13  Plans and Operations
 - **Knowledge layer:** questions over the ontology and the knowledge graph. A validator checks every claim against a term, a fact or a rule before anyone sees it.
 - **Data in:** guided setup loads, documents read in the platform (OCR), and MCP imports of structured data (GitHub figures for appraisals) and unstructured data (yearly benefits policy documents).
 - **Tenant customization:** rules that only tighten, screens and vocabulary per tenant, released as layer versions. A marketplace offers signed, tested bundles.
-- **Security:** signed tokens (EdDSA), an encrypted key wallet, segregation of duties and a data-theft watch.
+- **Security:** signed tokens (EdDSA), an encrypted key wallet and a data-theft watch that scores every layer, from screens and exports to direct database reads.
+- **Segregation of duties and SOX:** a request above its threshold waits for an approver of another role, and nobody behind the request may approve it, not even a consultant acting for both people. Nobody changes their own access. An auditor reads everything, changes nothing, and gets the access review and each request's audit trail.
+- **GDPR-style privacy:** the model declares, per field, who may see it, how it is masked, whether it may reach a model and what analytics keeps. One record shows differently to each role; a reveal is allowed only where the role's view shows the field, and is recorded. Long numbers are redacted before any model, and consequential decisions about a person are only prepared by the assistant, never taken.
 - **Voice:** every Ask field takes a spoken question, transcribed on the host; the person reads it and sends it.
 
-**Try it.** The live console shows the role-based workspace, the AI assistant with voice, guided plans, diagnosis and root cause, analytics, the knowledge graph, tenant customization and the operations dashboard. Sign-in is required: ask for demo access, or for a guided walkthrough of the demo scripts.
+**Try it.** The live console shows the role-based workspace, the AI assistant with voice, guided plans, diagnosis and root cause, analytics, the knowledge graph, tenant customization, the operations dashboard, and live demos of the segregation-of-duties, SOX and GDPR controls. Sign-in is required: ask for demo access, or for a guided walkthrough of the demo scripts.
 
 ---
 
