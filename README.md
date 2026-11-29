@@ -1,167 +1,151 @@
 ![cf48c501-9030-4cec-9dde-cf5cc067dbe1](https://github.com/user-attachments/assets/20251d2d-fdf2-4197-b166-d091e752e3ed)
 
-## Projects
+| # | Project | What it is | Open |
+|---|---|---|---|
+| 1 | 🧭 **[3axis](#1--3axis-governed-ai-for-enterprise-systems)** | Governed AI for enterprise systems: AI plans and proposes, every action takes the governed path | [Live UI](https://krmallina.github.io/smi/3axis/) · [Demo script](#demo-script) · [Architecture](https://drive.google.com/file/d/1byLHnl5Kzu4X7fNW06IH10amMUJNuq17/view?usp=sharing) · demo access on request |
+| 2 | 📊 **[Dashboard](#2--dashboard)** | Stocks and ETFs: alerts, ML breakout and crash scores, indicators, trade setups | [App](https://krmallina.github.io/smi/data/dashboard.html) · [ML guide](ML_GUIDE.md) |
+| 3 | 📈 **[Summary](#3--summary)** | Daily, weekly and monthly signals and a consensus call per ticker | [App](https://krmallina.github.io/smi/data/summary.html) |
 
-### 1. 🧭 3axis: governed AI for enterprise systems
-[Live UI](https://krmallina.github.io/smi/3axis/) · [Demo walkthrough](#demo-walkthrough) · [Architecture](https://drive.google.com/file/d/1byLHnl5Kzu4X7fNW06IH10amMUJNuq17/view?usp=sharing) · demo access on request
+---
 
-**The problem.** Enterprises don't hold AI agents back from production systems because the models are weak. They hold them back because of governance: an agent acting outside the business rules, model cost nobody can predict, and every customer forking the product to fit its own rules.
+## 1. 🧭 3axis: governed AI for enterprise systems
 
-**What 3axis is.** A working enterprise platform, built end to end, where AI plans and proposes but every action takes the same governed path as a person's. One system covers HR, payroll, onboarding, benefits, leave, recruiting, appraisals, nurse staffing, sales pricing and analytics. It is organised on three axes:
+[Live UI](https://krmallina.github.io/smi/3axis/) · [Demo script](#demo-script) · [Architecture](https://drive.google.com/file/d/1byLHnl5Kzu4X7fNW06IH10amMUJNuq17/view?usp=sharing) · demo access on request
+
+### 🎯 The problem
+
+Enterprises don't hold AI agents back from production systems because the models are weak. They hold them back because of governance: an agent acting outside the business rules, model cost nobody can predict, and every customer forking the product to fit its own rules.
+
+### 🧩 What 3axis is
+
+A working enterprise platform, built end to end, where AI plans and proposes but every action takes the same governed path as a person's. One system covers HR, payroll, onboarding, benefits, leave, recruiting, appraisals, nurse staffing, sales pricing and analytics. It is organised on three axes:
 - **Meaning:** the business (objects, rules, roles, plans, metrics) is declared once in a knowledge model and compiled into a signed, versioned package per tenant.
 - **Change:** every change is committed together with its event and delivered in order to the services, search, analytics and workflows that depend on it.
 - **Delivery:** service code, APIs, tests and screens are generated from the same model and held to it by a CI gate.
 
-<a id="demo-walkthrough"></a>
+<a id="demo-script"></a>
 
-#### 🎬 Demo walkthrough
+### 🎬 Demo script
 
-A guided tour of the [live console](https://krmallina.github.io/smi/3axis/) for a presenter. It takes 30–40
-minutes. You sign in once, as the implementation consultant **Hana Ito**, and act as other people through
-delegation: you work with their role and their data, and every trace still names you as the one acting on their
-behalf.
+A guided tour of the [live console](https://krmallina.github.io/smi/3axis/) for a presenter. It takes 35–45 minutes. You sign in once, as the implementation consultant **Hana Ito**, and act as other people through delegation: you work with their role and their data, and every trace still names you as the one acting on their behalf.
 
-```text
-Before you start
-   - Sign in with the demo account you were given for Hana Ito (ask for demo access).
-   - Working as (top right) switches people. A banner shows whom you are acting as, with Back to Hana Ito.
-   - Each Ask field has a mic button: you can speak the question, then read it and press Ask.
+> [!NOTE]
+> **Before you start**
+> - Sign in with the demo account you were given for Hana Ito (ask for demo access).
+> - **Working as** (top right) switches people. A banner shows whom you are acting as, with **Back to Hana Ito**.
+> - Each **Ask** field has a mic button: you can speak the question, then read it and press Ask.
 
-========================================================================
-PART 1: OTHER PEOPLE'S VIEW, THROUGH DELEGATION
-========================================================================
+---
 
-STEP 1  Sales VP: Ask Analytics
--------------------------------
-   1. Working as → sales vp → Vera Moss.
-   2. Analytics → Ask Analytics. Ask: Why did our quote win rate drop in the West last quarter?
-   3. Read the answer: the metric and its version, the variant for her role, the owner, and the drivers, each
-      with the queries it cites.
-   4. Scroll to What moved, by cohort: each cohort's win rate in both quarters. Small groups stay hidden.
-   5. Click a cited query: Query … shows the SQL the engine compiled, its parameters and the result.
+### 1️⃣ Part 1 · Other people's view, through delegation
 
-   SAY: the model never writes SQL. Metrics are declared once. The engine computes every number, her role decides
-        the variant and the rows, and every number links to the logged query behind it.
+#### 1. Sales VP: Ask Analytics
+1. **Working as** → *sales vp* → **Vera Moss**.
+2. **Analytics → Ask Analytics**. Ask: *Why did our quote win rate drop in the West last quarter?*
+3. Read the answer: the metric and its version, the variant for her role, the owner, and the drivers, each with the queries it cites.
+4. Scroll to **What moved, by cohort**: each cohort's win rate in both quarters. Small groups stay hidden.
+5. Click a cited query: **Query …** shows the SQL the engine compiled, its parameters and the result.
 
-STEP 2  Security officer: Security Monitoring
----------------------------------------------
-   1. Working as → security officer → Sela Moon.
-   2. Identity & Security → Security Monitoring.
-   3. Show Security: people and role data, the cases opened when people and role data leave through any layer, with
-      a score and what was contained. Then Refused requests and Acting on someone's behalf, where your own
-      delegation as Hana appears.
+> [!TIP]
+> **Say:** the model never writes SQL. Metrics are declared once. The engine computes every number, her role decides the variant and the rows, and every number links to the logged query behind it.
 
-   SAY: the data-theft watch scores every layer: the API, exports, the database and refused requests. Acting
-        for someone is always visible.
+#### 2. Security officer: Security Monitoring
+1. **Working as** → *security officer* → **Sela Moon**.
+2. **Identity & Security → Security Monitoring**.
+3. Show **Security: people and role data**, the cases opened when people and role data leave through any layer, with a score and what was contained. Then **Refused requests** and **Acting on someone's behalf**, where your own delegation as Hana appears.
 
-STEP 3  Back to Hana
---------------------
-   Press Back to Hana Ito in the banner.
+> [!TIP]
+> **Say:** the data-theft watch scores every layer: the API, exports, the database and refused requests. Acting for someone is always visible.
 
-========================================================================
-PART 2: THE AI SERVICES, AS HANA
-========================================================================
+#### 3. Back to Hana
+Press **Back to Hana Ito** in the banner.
 
-STEP 4  AI Services → Knowledge Graph
--------------------------------------
-   1. Ask: What happens if we close department 30?
-   2. Show the answer: the validated claims, the rule chain (D2 blocks closing while employees remain), a
-      confidence, and the proposal simulated and rolled back.
-   3. Open The context behind it, five layers: Retrieval (how the words were read), Ontology (the terms
-      around it and how they relate), Provenance (who vouches, and how current), Knowledge graph (the facts) and
-      Rules and metrics.
-   4. Ask: What medical plans am I eligible for? Show how I is read from the sign-in, and which plans the rules
-      allow.
+---
 
-   SAY: a validator checks every claim against an ontology term, a graph fact or a rule before anyone sees it.
-        Words the ontology lacks are named as gaps, not guessed.
+### 2️⃣ Part 2 · The AI services, as Hana
 
-STEP 5  AI Services → ML Models
--------------------------------
-   Press Compare algorithms for the application-fit model. Several algorithms are scored on the same data, and
-   only a model that passes its quality gate can be activated.
+#### 4. AI Services → Knowledge Graph
+1. Ask: *What happens if we close department 30?*
+2. Show the **answer**: the validated claims, the rule chain (D2 blocks closing while employees remain), a confidence, and the proposal simulated and rolled back.
+3. Open **The context behind it**, five layers: **Retrieval** (how the words were read), **Ontology** (the terms around it and how they relate), **Provenance** (who vouches, and how current), **Knowledge graph** (the facts) and **Rules and metrics**.
+4. Ask: *What medical plans am I eligible for?* Show how *I* is read from the sign-in, and which plans the rules allow.
 
-STEP 6  AI Services → AI Configuration
---------------------------------------
-   - AI mode: one switch turns every model call off.
-   - Ontology gaps: words people used that the ontology doesn't have yet, for the curators.
-   - Models: each model task, its use by task and day, and Cost per request, by intent.
+> [!TIP]
+> **Say:** a validator checks every claim against an ontology term, a graph fact or a rule before anyone sees it. Words the ontology lacks are named as gaps, not guessed.
 
-STEP 7  AI Services → AI Assistant
-----------------------------------
-   1. Ask: Scott reports to Ford. The assistant proposes the action; it doesn't act until it is confirmed.
-   2. Scroll to How results are reached:
-      - Last 25 assistant and knowledge requests: open one to see how it was resolved (keyword, meaning or
-        model, and where each value came from).
-      - Last 25 setup checks, test runs and root-cause analyses: open a root-cause analysis.
+#### 5. AI Services → ML Models
+Press **Compare algorithms** for the application-fit model. Several algorithms are scored on the same data, and only a model that passes its quality gate can be activated.
 
-========================================================================
-PART 3: CONFIGURATION
-========================================================================
+#### 6. AI Services → AI Configuration
+- **AI mode**: one switch turns every model call off.
+- **Ontology gaps**: words people used that the ontology doesn't have yet, for the curators.
+- **Models**: each model task, its use by task and day, and **Cost per request, by intent**.
 
-STEP 8  Configuration → Data Load
----------------------------------
-   At 1. Business requirements, press Skip: choose objects myself. 2. Plan lists the setup objects in load
-   order. Each load goes through a design review, a template, a test run and an approval.
+#### 7. AI Services → AI Assistant
+1. Ask: *Scott reports to Ford*. The assistant proposes the action; it doesn't act until it is confirmed.
+2. Scroll to **How results are reached**:
+   - **Last 25 assistant and knowledge requests**: open one to see how it was resolved (keyword, meaning or model, and where each value came from).
+   - **Last 25 setup checks, test runs and root-cause analyses**: open a root-cause analysis.
 
-STEP 9  Bulk Import, Tenant Customization and Marketplace
----------------------------------------------------------
-   - Bulk Import: the object types your role may load, each with its CSV template.
-   - Tenant Customization: the product rules, the tenant's own rules (they can only tighten), screen changes, and
-     the layer versions, which can be switched off or rolled back.
-   - Marketplace: the kinds of bundle offered: business rules, rule values, screens, words and AI flows. Each is
-     signed, previewed against your model and installed through approval.
+---
 
-STEP 10  Configuration → Language Graph
----------------------------------------
-   Select Employee. Show its Relations, the Product words (fixed), and how a tenant adds its own words.
+### 3️⃣ Part 3 · Configuration
 
-STEP 11  Configuration → Agent Flows
-------------------------------------
-   The assistant's flows: each step an agent may take. A flow is checked so that every action is simulated and
-   confirmed first.
+#### 8. Configuration → Data Load
+At **1. Business requirements**, press **Skip: choose objects myself**. **2. Plan** lists the setup objects in load order. Each load goes through a design review, a template, a test run and an approval.
 
-========================================================================
-PART 4: THE DEMO SCRIPTS
-========================================================================
+#### 9. Bulk Import, Tenant Customization and Marketplace
+- **Bulk Import**: the object types your role may load, each with its CSV template.
+- **Tenant Customization**: the product rules, the tenant's own rules (they can only tighten), screen changes, and the layer versions, which can be switched off or rolled back.
+- **Marketplace**: the kinds of bundle offered: business rules, rule values, screens, words and AI flows. Each is signed, previewed against your model and installed through approval.
 
-STEP 12  Configuration → Demo Scripts
--------------------------------------
-   Each script tears down its previous run, runs every step as the right person through delegation, and checks what
-   it expects, so a passing run also proves the demo still works. Run these in order, and talk through the steps as
-   they tick off:
+#### 10. Configuration → Language Graph
+Select **Employee**. Show its **Relations**, the **Product words** (fixed), and how a tenant adds its own words.
 
-   1. Document upload: read, check and file a new hire's documents
-   2. Autonomy: what the assistant may do by itself, with a confirmation, or only prepare
-   3. Benefit plans and rates from the yearly policy document: unstructured data into setup, through MCP
-   4. Diagnostic patterns: knowledge that ships, explains and learns
-   5. Appraisals with GitHub figures: structured data loaded through MCP by username
-   6. We're having a baby: a life-event plan with serial and parallel steps
-   7. ICU nurse can't make a shift: covered without a phone tree
-   8. A guided plan that corrects itself, and is evaluated
-   9. Guided setup load: design review, test run, approval and load
-   10. Root cause from a domain failure back to the setup data
-   11. Simulation: what would happen, with nothing written
-   12. Segregation of duties and SOX controls: no one approves their own request, and every step is on the record
-   13. Personal data under GDPR-style controls, and how far the assistant may act on it
+#### 11. Configuration → Agent Flows
+The assistant's flows: each step an agent may take. A flow is checked so that every action is simulated and confirmed first.
 
-========================================================================
-PART 5: WHAT HAPPENED
-========================================================================
+---
 
-STEP 13  Plans and Operations
------------------------------
-   - Plans: the plans the scripts started, each with its timeline (steps side by side ran in parallel) and its
-     evaluation: the working time against the 72 hours expected, the people's tasks and any correction.
-   - Operations: the stations and their lag, the processes, the switches, and Guided plans against what they
-     expect: within, not within and blocked. Any plan off its expectation is filed for operations by the
-     root-cause agent.
+### 4️⃣ Part 4 · The demo scripts
 
-   CLOSE: every step today, by a person, the assistant, a plan or an agent, went through the same governed path,
-          under the person's own role, with a trace.
-```
+#### 12. Configuration → Demo Scripts
+Each script tears down its previous run, runs every step as the right person through delegation, and checks what it expects, so a passing run also proves the demo still works. Run these in order, and talk through the steps as they tick off:
 
-**At a glance**
+1. Document upload: read, check and file a new hire's documents
+2. Autonomy: what the assistant may do by itself, with a confirmation, or only prepare
+3. Benefit plans and rates from the yearly policy document: unstructured data into setup, through MCP
+4. Diagnostic patterns: knowledge that ships, explains and learns
+5. Appraisals with GitHub figures: structured data loaded through MCP by username
+6. We're having a baby: a life-event plan with serial and parallel steps
+7. ICU nurse can't make a shift: covered without a phone tree
+8. A guided plan that corrects itself, and is evaluated
+9. Guided setup load: design review, test run, approval and load
+10. Root cause from a domain failure back to the setup data
+11. Simulation: what would happen, with nothing written
+12. Segregation of duties and SOX controls: no one approves their own request, and every step is on the record
+13. Personal data under GDPR-style controls, and how far the assistant may act on it
+
+> [!TIP]
+> **Say, for the segregation-of-duties and SOX script:** a raise above 10% waits for a compensation approver. The HR lead can't decide it, and the approver is blocked too, because segregation of duties compares who really acted: the consultant behind both people. Nobody changes their own access, and the auditor reads the access review and the raise's audit trail: who acted, for whom, which rule, which model version.
+
+> [!TIP]
+> **Say, for the GDPR script:** one employee record, six people: payroll sees the national id, the HR lead the date of birth, the manager the birth year only, the auditor no salary, a sales rep nothing. A reveal works only where the role's view shows the field, and is recorded. The assistant's record of a request shows the account number redacted, and a termination is only prepared, never submitted by the assistant.
+
+---
+
+### 5️⃣ Part 5 · What happened
+
+#### 13. Plans and Operations
+- **Plans**: the plans the scripts started, each with its timeline (steps side by side ran in parallel) and its evaluation: the working time against the 72 hours expected, the people's tasks and any correction.
+- **Operations**: the stations and their lag, the processes, the switches, and **Guided plans against what they expect**: within, not within and blocked. Any plan off its expectation is filed for operations by the root-cause agent.
+
+> [!IMPORTANT]
+> **Close:** every step today, by a person, the assistant, a plan or an agent, went through the same governed path, under the person's own role, with a trace.
+
+---
+
+### 📊 At a glance
 
 | | |
 |---|---|
@@ -173,7 +157,8 @@ STEP 13  Plans and Operations
 | **Compliance** | Segregation of duties enforced when a decision is made, even through delegation; a SOX-ready audit trail per request (actor, on whose behalf, rules, model version); access reviews with conflicting-role checks; personal data classified per field, masked by role in the database, never sent to a model where declared |
 | **Demos** | 21 self-checking demo scripts that tear down and re-run themselves, about 76 s for all of them |
 
-**System components**
+### 🧱 System components
+
 - **One action pipeline:** a person, the assistant, a plan, an MCP agent or a system agent each acts through the same role checks, business rules, approvals and trace.
 - **Change stream:** transactional outbox → ordered stream → stations for search, notifications, plans, ML scoring and an Iceberg analytics lake.
 - **Guided plans:** multi-step plans across services that correct themselves (escalate, retry, compensate), and are evaluated against what they expect (at most 72 working hours). A plan off its expectation is filed for operations by the root-cause agent.
@@ -186,28 +171,33 @@ STEP 13  Plans and Operations
 - **GDPR-style privacy:** the model declares, per field, who may see it, how it is masked, whether it may reach a model and what analytics keeps. One record shows differently to each role; a reveal is allowed only where the role's view shows the field, and is recorded. Long numbers are redacted before any model, and consequential decisions about a person are only prepared by the assistant, never taken.
 - **Voice:** every Ask field takes a spoken question, transcribed on the host; the person reads it and sends it.
 
-**Try it.** The live console shows the role-based workspace, the AI assistant with voice, guided plans, diagnosis and root cause, analytics, the knowledge graph, tenant customization, the operations dashboard, and live demos of the segregation-of-duties, SOX and GDPR controls. Sign-in is required: ask for demo access, or for a guided walkthrough of the demo scripts.
+### ▶️ Try it
+
+The live console shows the role-based workspace, the AI assistant with voice, guided plans, diagnosis and root cause, analytics, the knowledge graph, tenant customization, the operations dashboard, and live demos of the segregation-of-duties, SOX and GDPR controls. Sign-in is required: ask for demo access, or for a guided walkthrough of the demo scripts.
 
 ---
 
-### 2. 📊 Dashboard
+## 2. 📊 Dashboard
+
 [App](https://krmallina.github.io/smi/data/dashboard.html) · [ML guide](ML_GUIDE.md)
 
 Stock and ETF dashboard with alerts, ML breakout and crash predictions, technical and fundamental indicators, trade setups and options hints. It refreshes about every 20 minutes during US market hours.
 
 ---
 
-### 3. 📈 Summary
+## 3. 📈 Summary
+
 [App](https://krmallina.github.io/smi/data/summary.html)
 
 One sortable table of daily, weekly and monthly signals, trends and a consensus call for each ticker.
 
 ---
 
-## Dashboard and Summary features
-## Machine Learning Integration
+## 📚 Dashboard and Summary: features and setup
 
-### 🚀 ML-Powered Stock Predictions (NEW!)
+### Machine Learning Integration
+
+#### 🚀 ML-Powered Stock Predictions (NEW!)
 **Identify the Next NVDA, MU Before They Breakout**: Machine learning model trained on historical winners/losers to predict:
 - **Breakout Score (0-100%)**: Stocks with >100% gain potential (like NVDA, MU patterns)
 - **Crash Risk (0-100%)**: Stocks at risk of >50% decline
@@ -219,13 +209,13 @@ One sortable table of daily, weekly and monthly signals, trends and a consensus 
 - Color-coded: 🟢 Green (≥70%), 🟠 Orange (50-69%), Gray (<50%)
 - ⚠️ Crash warnings for high-risk stocks
 - **30 Technical + Fundamental Indicators**: RSI, BB Position %, BB Width %, MACD, ATR, OBV, Stochastic %K/%D, ADX, CCI, MFI, Williams %R, ROC, Volume ROC, Volume Bias, Volume Spike, Change %, 5D Change, 1M Change, MA Cross, PE Ratio, **P/E Relative to 5Y Avg**, **P/E Volatility (1Y Std)**, EPS, Market Cap, Put/Call Ratio, Short Interest, Squeeze Score, Trading Signal, Trend Score
-### 🧹 Denoised P/E Features & Crash Filter
+#### 🧹 Denoised P/E Features & Crash Filter
 **Denoised P/E**: Instead of using raw P/E, the model uses P/E relative to its 5-year average and the volatility (standard deviation) of P/E over the past year.
 
 **Crash Filter**: A "CRASH" signal is only triggered if both technical indicators and a high relative or volatile P/E agree. This reduces false positives from temporary technical dips.
 - See [ML_GUIDE.md](ML_GUIDE.md) for complete guide
 
-### 📊 Historical Performance Tracking
+#### 📊 Historical Performance Tracking
 **Track ML Prediction Accuracy Over Time**: The system now records every prediction and tracks outcomes to provide:
 - **Win Rate**: Historical accuracy percentage for breakout/crash predictions
 - **Expected Return**: Average historical return when signals trigger
@@ -234,7 +224,7 @@ One sortable table of daily, weekly and monthly signals, trends and a consensus 
 - **Automatic Updates**: Performance metrics update with each new prediction
 - **Dashboard Integration**: Win rates and expected returns displayed in both table and card views
 
-### 📈 Options Strategy Suggestions
+#### 📈 Options Strategy Suggestions
 **Rule-Based Trading Recommendations**: Intelligent suggestions for options strategies based on technical analysis:
 - **📈 Buy Calls**: Suggested for strong uptrends (>70 trend score + >2% momentum) or overbought stocks with momentum (RSI >70 + >1% change)
 - **📉 Buy Puts**: Suggested for death crosses, strong downtrends (< -70 trend score), or oversold stocks with weakness (RSI <30 + <-1% change)
@@ -263,7 +253,7 @@ One sortable table of daily, weekly and monthly signals, trends and a consensus 
   - Background color intensity based on price change
   - Links to multiple data sources (Barchart, Yahoo, Finviz, Zacks, StockAnalysis)
 
-### 💼 Trade Setup Recommendations
+#### 💼 Trade Setup Recommendations
 For every ticker with BUY or SHORT signals, the card view displays actionable trade recommendations:
 
 **Trade Setup Box includes:**
@@ -297,7 +287,7 @@ Risk/Reward: 5.2% / 10.5% (1:2)
 - Uses ATR (Average True Range) for volatility-adjusted levels
 - Configurable via `ATR_STOP_MULTIPLIER` environment variable (default: 2.0)
 
-### 🛡️ Risk Management
+#### 🛡️ Risk Management
 ATR-based stop loss system with position sizing:
 - **ATR Stop Loss**: Dynamic stops based on 14-period Average True Range (always calculated for all tickers)
 - **Position Sizing**: Calculates optimal position size to risk 2% per trade (configurable)
@@ -305,7 +295,7 @@ ATR-based stop loss system with position sizing:
 - **Maximum Position**: 25% account limit to prevent over-concentration
 - **Trade Setup Display**: Visual entry/stop/target recommendations on card view page 2
 
-### 🎯 Trading Strategies
+#### 🎯 Trading Strategies
 Six sophisticated trading strategies with visual indicators (🟢 BUY, 🟠 SELL, 🔴 SHORT, ⏸️ HOLD):
 
 - **Bollinger Bands (BB)**: Price channel breakout detection
@@ -359,7 +349,7 @@ Six sophisticated trading strategies with visual indicators (🟢 BUY, 🟠 SELL
 - 🟠 **SELL** - Exit signal for existing positions
 - ⏸️ **HOLD** - Neutral position, no action recommended
 
-### 📈 Predicted Trend Indicators
+#### 📈 Predicted Trend Indicators
 Color-coded trend arrows based on multi-factor technical analysis:
 - **<span style="color:green">↑</span>** Strong uptrend (green) - Multiple bullish indicators aligned (score ≥4.0)
 - **<span style="color:green">↗</span>** Moderate uptrend (green) - Bullish bias detected (score ≥1.5)
@@ -377,7 +367,7 @@ Color-coded trend arrows based on multi-factor technical analysis:
 
 Strategy weights: Ichimoku (2.5), Combined (2.0), BB+Ichimoku (1.8), MACD (1.5), BB (1.2), RSI (1.0)
 
-### 🎯 Trading Signal Framework
+#### 🎯 Trading Signal Framework
 Inter-strategy agreement analysis for actionable signals:
 - **STRONG (≥75%)**: High agreement across strategies (3+ strategies agreeing)
 - **MODERATE (50-75%)**: Partial consensus (2 strategies agreeing)
@@ -396,7 +386,7 @@ export TRADING_STRATEGY=bb_ichimoku  # bb, rsi, macd, ichimoku, combined, bb_ich
 
 </details>
 
-### 🔍 Advanced Filtering
+#### 🔍 Advanced Filtering
 Interactive filter chips for quick analysis:
 - 🟢 **Buy Signal** - Stocks with active buy signals
 - 🟠 **Sell Signal** - Stocks with active sell signals  
@@ -415,7 +405,7 @@ Interactive filter chips for quick analysis:
   - 🎲 **Speculative** - Meme stocks and high-risk plays
   - 💰 **Dividend** - Dividend-paying stocks
 
-### 📋 Ticker File Management
+#### 📋 Ticker File Management
 Flexible ticker list format with section support:
 - **Sectioned Format** (`data/tickers.csv`):
   ```
@@ -436,7 +426,7 @@ Flexible ticker list format with section support:
   ```
 *Sections auto-populate MEME and M7 filter categories. Ticker lists are automatically deduplicated and sectioned, regardless of format.*
 
-### 📈 Market Indicators
+#### 📈 Market Indicators
 Consolidated market overview with all global indexes on a single line:
 - **Major Indices**: Dow, S&P 500, Nasdaq with real-time changes
 - **VIX**: Volatility index with change tracking
@@ -446,7 +436,7 @@ Consolidated market overview with all global indexes on a single line:
 - **Fear & Greed Index**: CNN market sentiment gauge (0-100 scale, separate line)
 - **AAII Sentiment**: Bull/bear spread from investor survey (separate line)
 
-### 🎨 UI/UX Features
+#### 🎨 UI/UX Features
 - **Responsive Design**: Auto-sizing for all devices and screen sizes
   - Card view: tiles adapt from 280px to 350px based on viewport
   - Heatmap view: tiles adapt from 180px to 220px based on viewport
@@ -459,7 +449,7 @@ Consolidated market overview with all global indexes on a single line:
 - **External Links**: Quick access to Barchart, Yahoo Finance, Finviz, Zacks, StockAnalysis
 - **Swipeable Cards**: Navigate between card pages with arrows or swipe gestures
 
-### 🚨 Smart Alerts
+#### 🚨 Smart Alerts
 Automatic alert generation for:
 - 52-week highs/lows
 - Price surges/crashes (>10%)
@@ -479,7 +469,7 @@ Alert banner displays at top with color-coded hearts:
 - 🚀 ML Breakout alerts
 - ⚠️ ML Crash Risk alerts
 
-### 🔄 Rotation Detection & Sector Leadership
+#### 🔄 Rotation Detection & Sector Leadership
 
 **Early Rotation Detection:**
 - The dashboard detects and highlights early signs of market rotation using 3-day and 5-day momentum inflection.
@@ -487,7 +477,7 @@ Alert banner displays at top with color-coded hearts:
 - If no significant rotation is detected, the rotation leader block is simply omitted (no message shown).
 - Rotation logic is fully integrated—no separate tab, always grouped with Buy/Sell/Short signals.
 
-### ⚡ Performance Optimizations
+#### ⚡ Performance Optimizations
 - **VIX Caching**: 30-minute TTL eliminates redundant API calls
 - **Alert Caching**: 30-minute TTL for alert data
 - **Fear & Greed Caching**: 30-minute TTL
@@ -496,7 +486,7 @@ Alert banner displays at top with color-coded hearts:
 - **Optimized Calculations**: Vectorized Ichimoku with rolling operations
 - **Rate Limiting**: Global limiter prevents API throttling
 
-### 📊 Technical Indicators & Visualizations
+#### 📊 Technical Indicators & Visualizations
 - **Sparklines**: Visual price trends for 30-day, 5-day, 1-month, 6-month, YTD, and 1-year periods, plus volume
 - **Bollinger Bands**: MA20 ± 2σ with configurable thresholds and squeeze detection
 - **RSI**: 14-period EWM momentum oscillator with extreme level detection
@@ -511,7 +501,7 @@ Alert banner displays at top with color-coded hearts:
 - **Historical Volatility**: 30-day annualized
 - **Options Metrics**: Put/Call ratio, implied moves, options direction
 
-### 📈 Price Change Metrics
+#### 📈 Price Change Metrics
 - **Day %**: Intraday price change with absolute value
 - **5D %**: 5-day price change with sparkline
 - **1M %**: 1-month price change with sparkline
@@ -521,7 +511,7 @@ Alert banner displays at top with color-coded hearts:
 - All changes display in table and card views (not in heatmap)
 - Color-coded: green for gains, red for losses
 
-### 📊 Metrics Displayed (All Views)
+#### 📊 Metrics Displayed (All Views)
 **Price & Performance:**
 - Current price with day/5D/1M/6M/YTD/1Y changes
 - Sparklines for visual trend representation
@@ -627,7 +617,7 @@ Alert banner displays at top with color-coded hearts:
    - ✅ Shown in banner: "🔥 AAPL at 52W High | 💚 MSFT: BUY Signal"
    - ❌ Hidden: When no alert conditions met (no banner displayed)
 
-### 🔧 Interactive Features
+#### 🔧 Interactive Features
 - **Sortable Columns**: Click any header to sort (supports all metrics including YTD% and 1Y%)
 - **Live Search**: Filter by ticker symbol in real-time
 - **Theme Toggle**: Light/dark mode with persistence across sessions
@@ -636,7 +626,7 @@ Alert banner displays at top with color-coded hearts:
 - **Filter Chips**: One-click filtering by signals, categories, and conditions
 - **Alert Dismissal**: Clickable alert banner with local storage persistence
 
-## Files
+### Files
 
 - `stocks.py` - Main dashboard generator with ML integration
 - `ml_predictor.py` - ML model training and prediction engine
@@ -653,7 +643,7 @@ Alert banner displays at top with color-coded hearts:
 - `.github/workflows/build.yml` - Automated dashboard updates (4 AM - 5 PM PST, every 30 min)
 - `.github/workflows/mlbuild.yml` - **Daily ML training** (Mon-Fri at 3 AM PST)
 
-## Performance
+### Performance
 
 - **Smart Caching**: 10x faster ML training after initial setup
 - **Parallel Processing**: 5 concurrent workers for data fetching
@@ -661,7 +651,7 @@ Alert banner displays at top with color-coded hearts:
 - **Flat Git History**: Efficient storage for automated model updates
 - **Fast Rendering**: Generates dashboards in ~2-3 minutes for 50 tickers
 
-## Installation
+### Installation
 
 <details>
 <summary>Show commands</summary>
@@ -677,9 +667,9 @@ pip install -r requirements.txt
 
 </details>
 
-## ML Model Training & Automation
+### ML Model Training & Automation
 
-### 🚀 Professional ML Training with Smart Caching
+#### 🚀 Professional ML Training with Smart Caching
 
 The ML system features **enterprise-grade code quality** with intelligent data caching:
 
@@ -694,7 +684,7 @@ The ML system features **enterprise-grade code quality** with intelligent data c
 - **Subsequent Runs**: Only fetches new data since last cache update, uses cached data for existing tickers, takes ~1-2 minutes (10x faster!)
 - **Automatic Updates**: Cache stays fresh with latest market data
 
-### Manual ML Training
+#### Manual ML Training
 
 Train the ML model on your ticker data with professional logging:
 
@@ -721,7 +711,7 @@ python3 ml_predictor.py --help
 - **Error Recovery**: Individual ticker failures don't break entire training
 - **Progress Tracking**: Smart progress reporting (every 50 tickers in quiet mode)
 
-### Automated ML Training
+#### Automated ML Training
 
 The `mlbuild.yml` GitHub Actions workflow automatically retrains the ML model **daily on working days** with enterprise-grade reliability:
 
@@ -742,7 +732,7 @@ The `mlbuild.yml` GitHub Actions workflow automatically retrains the ML model **
 - Runs during optimal market off-hours timing
 - Professional logging for monitoring and debugging
 
-### ML Model Architecture
+#### ML Model Architecture
 
 **Algorithm**: Gradient Boosting Classifier (XGBoost-inspired)
 - **Estimators**: 200 trees for robust predictions
@@ -756,7 +746,7 @@ The `mlbuild.yml` GitHub Actions workflow automatically retrains the ML model **
 - Fundamentals: P/E ratio, EPS, market cap, put/call ratio, short interest
 - Market: Squeeze levels, active signals, trend scores
 
-### ML Model Files
+#### ML Model Files
 
 - `data/ml_models/breakout_crash_model.pkl` - Trained Gradient Boosting model (200 estimators)
 - `data/ml_models/feature_scaler.pkl` - Feature normalization scaler
@@ -764,9 +754,9 @@ The `mlbuild.yml` GitHub Actions workflow automatically retrains the ML model **
 - Models auto-loaded by `stocks.py` for real-time predictions
 - Cache enables 10x faster subsequent training runs
 
-## Usage
+### Usage
 
-### Quick Start
+#### Quick Start
 
 <details>
 <summary>Show commands</summary>
@@ -784,7 +774,7 @@ python3 stocks.py data/tickers.csv
 
 </details>
 
-### ML Training Options
+#### ML Training Options
 
 <details>
 <summary>Show commands</summary>
@@ -802,7 +792,7 @@ python3 ml_predictor.py --help
 
 </details>
 
-### Running with Custom Trading Strategy
+#### Running with Custom Trading Strategy
 
 <details>
 <summary>Show commands</summary>
@@ -817,7 +807,7 @@ python3 stocks.py data/tickers.csv
 
 </details>
 
-### Step-by-Step Instructions
+#### Step-by-Step Instructions
 
 1. **Prepare your ticker list** - Create or edit `data/tickers.csv`:
    ```
@@ -850,7 +840,7 @@ python3 stocks.py data/tickers.csv
    open data/dashboard.html
    ```
 
-### Output
+#### Output
 
 The script generates:
 - `data/dashboard.html` - Single dashboard file with auto-detected market hours data
@@ -867,7 +857,7 @@ The script generates:
 - Outside regular hours: Fetches extended hours data (shows "Extended Hours" badge)
 - GitHub Actions workflow runs every 30 minutes from 4 AM - 5 PM PST on weekdays
 
-### Ticker File Format
+#### Ticker File Format
 `data/tickers.csv` - One ticker per line (newline or comma-separated):
 <details>
 <summary>Show example</summary>
@@ -880,11 +870,11 @@ GOOGL
 
 </details>
 
-## Configuration
+### Configuration
 
 Customize trading strategies and risk management via environment variables:
 
-### Trading Strategy Selection
+#### Trading Strategy Selection
 <details>
 <summary>Show commands</summary>
 
@@ -894,7 +884,7 @@ export TRADING_STRATEGY=bb_ichimoku  # bb, rsi, macd, ichimoku, combined, bb_ich
 
 </details>
 
-### Bollinger Bands Configuration
+#### Bollinger Bands Configuration
 <details>
 <summary>Show commands</summary>
 
@@ -906,7 +896,7 @@ export BB_SELL_THRESHOLD=85         # Sell threshold for reversal detection (def
 
 </details>
 
-### RSI Configuration
+#### RSI Configuration
 <details>
 <summary>Show commands</summary>
 
@@ -919,7 +909,7 @@ export RSI_EXTREME_OVERBOUGHT=80    # Extreme overbought (default: 80)
 
 </details>
 
-### MACD Configuration
+#### MACD Configuration
 <details>
 <summary>Show commands</summary>
 
@@ -929,7 +919,7 @@ export MACD_PERIOD=150              # Historical data period in days (default: 1
 
 </details>
 
-### Ichimoku Configuration
+#### Ichimoku Configuration
 <details>
 <summary>Show commands</summary>
 
@@ -940,7 +930,7 @@ export ICHIMOKU_PRICE_FILTER=0      # Min price filter (default: 0 = disabled)
 
 </details>
 
-### Combined Strategy Weights
+#### Combined Strategy Weights
 <details>
 <summary>Show commands</summary>
 
@@ -954,7 +944,7 @@ export COMBINED_THRESHOLD=2.0       # Threshold for signals (default: 2.0)
 
 </details>
 
-### BB+Ichimoku Mode
+#### BB+Ichimoku Mode
 <details>
 <summary>Show commands</summary>
 
@@ -967,7 +957,7 @@ export BB_ICHIMOKU_MODE=CONFIRM     # OR | AND | CONFIRM (default: CONFIRM)
 
 </details>
 
-### Trend Prediction
+#### Trend Prediction
 <details>
 <summary>Show commands</summary>
 
@@ -977,7 +967,7 @@ export TREND_MOMENTUM_THRESHOLD=2.5  # Threshold for trend signal (default: 2.5)
 
 </details>
 
-### Risk Management & Trade Setup
+#### Risk Management & Trade Setup
 <details>
 <summary>Show commands</summary>
 
@@ -1002,7 +992,7 @@ export RISK_PER_TRADE=2.0           # % of account to risk per trade (default: 2
   - Target: $110.00 (100 + 2.5×4)
   - Risk/Reward: 5% / 10% (1:2)
 
-### Custom Alerts
+#### Custom Alerts
 Create `data/alerts.json` to define custom alert conditions for specific tickers. The system supports multiple alert types:
 
 **Available Alert Conditions:**
