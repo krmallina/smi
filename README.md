@@ -152,7 +152,7 @@ Each script tears down its previous run, runs every step as the right person thr
 | **Knowledge model** | 17 stripes plus tenant layers: 42 objects, 85 actions, 64 tested business rules, 5 guided plans, 28 roles |
 | **Services** | An edge and 5 owner services, each with its own schema, pipeline and outbox, plus a generated Java REST and gRPC gateway |
 | **Governed AI** | 7 model tasks behind one gateway: an AI kill switch, budgets per request and per day, a usage ledger, a cache and a timeout cooldown. Local models by default |
-| **Agents** | 6 product agents (assistant, knowledge orchestrator, advisor, ML station, MCP clients, a model-drafting skill) and 11 system identities, each with its own role and trace |
+| **Agents** | 5 product agents (assistant, knowledge orchestrator, advisor, ML station, MCP clients) and 11 system identities, each with its own role and trace |
 | **Quality** | 422 tests on a real database, 77% line coverage, one CI gate over the model, the generated code and a behaviour lock |
 | **Compliance** | Segregation of duties enforced when a decision is made, even through delegation; a SOX-ready audit trail per request (actor, on whose behalf, rules, model version); access reviews with conflicting-role checks; personal data classified per field, masked by role in the database, never sent to a model where declared |
 | **Demos** | 21 self-checking demo scripts that tear down and re-run themselves, about 76 s for all of them |
