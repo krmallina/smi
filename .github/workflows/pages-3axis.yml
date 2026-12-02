@@ -1,4 +1,4 @@
-name: 3axis/3axish Pages Build
+name: 3axis Pages Build
 
 # Builds the UI for 3axis or 3axish and commits it into this repository's corresponding folder.
 # GitHub Pages publishes the branch (dashboard and apps together), so there is one source for the site:
