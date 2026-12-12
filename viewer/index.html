@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Knowledge Model viewer</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center;
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: Canvas; color: CanvasText; }
+  main { max-width: 34rem; padding: 2rem; }
+  h1 { font-size: 1.4rem; margin: 0 0 .5rem; }
+  p { margin: .5rem 0; }
+  .muted { opacity: .7; font-size: .9rem; }
+  a.open { display: inline-block; margin-top: .75rem; padding: .5rem .9rem; border-radius: .4rem;
+           border: 1px solid currentColor; text-decoration: none; color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Knowledge Model viewer</h1>
+  <p>Objects, guided plans and AI flows of an app's Knowledge Model, as diagrams.</p>
+  <a id="open" class="open" href="https://usmini.tailde64f0.ts.net/apps/viewer/">Open the viewer</a>
+  <p class="muted">The viewer runs on a private machine and asks for a password.</p>
+</main>
+<script>
+  // The page itself holds no model: it forwards to the viewer, keeping the part after # (which app and view).
+  const open = document.getElementById('open');
+  open.href += location.hash;
+  location.replace(open.href);
+</script>
+</body>
+</html>
