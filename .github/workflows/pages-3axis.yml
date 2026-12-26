@@ -1,0 +1,141 @@
+name: 3axis Pages Build
+
+# Builds the UI for 3axis, 3axish or giftwise (its member pages, with the console under console/) and commits it into this repository's corresponding folder.
+# GitHub Pages publishes the branch (dashboard and apps together), so there is one source for the site:
+# no artifact deploy that would replace the whole site, and no dashboard commit that would drop apps.
+
+on:
+  workflow_dispatch:
+  push:                     # a change to this workflow rebuilds every app with it
+    branches: [main]
+    paths: [.github/workflows/pages-3axis.yml]
+  repository_dispatch:
+    types: [threeaxis-changed]
+  schedule:
+    - cron: '15 */6 * * *'  # resync fallback if a dispatch was missed
+
+permissions:
+  contents: write
+
+jobs:
+  build-commit:
+    if: github.repository == 'krmallina/smi'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        app:
+          - repo: krmallina/3axis
+            folder: 3axis
+            base_path: /smi/3axis/
+            api_base: https://usmini.tailde64f0.ts.net
+          - repo: krmallina/3axish
+            folder: 3axish
+            base_path: /smi/3axish/
+            api_base: https://usmini.tailde64f0.ts.net/apps/3axish   # its own edge, not 3axis's
+          - repo: krmallina/giftwise
+            folder: giftwise
+            base_path: /smi/giftwise/console/   # the admin console; the member pages are at the folder's root
+            api_base: https://usmini.tailde64f0.ts.net/apps/giftwise   # its own edge
+            site: site       # a static front end in the source repository, served at the folder's root
+            console: console
+      max-parallel: 1
+    concurrency:
+      # only real builds of one app share a group (the newest wins); a dispatch's job for another app only skips, so it
+      # gets a group of its own and never cancels that app's build started by an earlier dispatch
+      group: ${{ (github.event_name == 'repository_dispatch' && github.event.client_payload.source_repo != matrix.app.repo) && format('pages-skip-{0}-{1}', matrix.app.folder, github.run_id) || format('pages-{0}', matrix.app.folder) }}
+      cancel-in-progress: true
+
+    steps:
+      - name: Determine source repository
+        id: source
+        run: |
+          # On dispatch: use payload repo; on schedule: build every app (loop via matrix)
+          if [ "${{ github.event_name }}" == "repository_dispatch" ]; then
+            SOURCE_REPO="${{ github.event.client_payload.source_repo }}"
+          else
+            SOURCE_REPO="${{ matrix.app.repo }}"
+          fi
+          
+          # Skip if dispatch came from a different repo than this matrix item
+          if [ "${{ github.event_name }}" == "repository_dispatch" ] && [ "$SOURCE_REPO" != "${{ matrix.app.repo }}" ]; then
+            echo "skip=true" >> $GITHUB_OUTPUT
+          else
+            echo "skip=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Checkout site repository
+        if: steps.source.outputs.skip == 'false'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          path: site
+
+      - name: Checkout source repository
+        if: steps.source.outputs.skip == 'false'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.app.repo }}
+          ref: ${{ github.event.client_payload.sha || 'main' }}
+          token: ${{ secrets.THREEAXIS_READ_TOKEN }}
+          path: source
+          fetch-depth: 1
+
+      - name: Set up Node.js
+        if: steps.source.outputs.skip == 'false'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: 'source/ui/package-lock.json'
+
+      - name: Install dependencies
+        if: steps.source.outputs.skip == 'false'
+        working-directory: source/ui
+        run: npm ci
+
+      - name: Build UI
+        if: steps.source.outputs.skip == 'false'
+        working-directory: source/ui
+        env:
+          VITE_API_BASE: ${{ matrix.app.api_base }}
+          VITE_BASE_PATH: ${{ matrix.app.base_path }}
+        run: npm run build
+
+      - name: Commit the build
+        if: steps.source.outputs.skip == 'false'
+        working-directory: site
+        env:
+          SOURCE_SHA: ${{ github.event.client_payload.sha || 'main' }}
+          APP_FOLDER: ${{ matrix.app.folder }}
+          APP_SITE: ${{ matrix.app.site }}
+          APP_CONSOLE: ${{ matrix.app.console }}
+          API_BASE: ${{ matrix.app.api_base }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Lay the build on the newest main each try: a shallow checkout can't be rebased onto a main that
+          # moved, and the dashboard job pushes about every 20 minutes.
+          for i in 1 2 3 4 5; do
+            git fetch --depth 1 origin main
+            git reset --hard origin/main
+            rm -rf "$APP_FOLDER"
+            if [ -n "${APP_SITE:-}" ]; then
+              # A member-facing site at the root, the console beneath it, both over the same API.
+              cp -r "../source/$APP_SITE" "$APP_FOLDER"
+              printf 'window.GIFTWISE_API = "%s";\n' "$API_BASE" > "$APP_FOLDER/config.js"
+              cp -r ../source/threeaxis/web "$APP_FOLDER/$APP_CONSOLE"
+            else
+              cp -r ../source/threeaxis/web "$APP_FOLDER"
+            fi
+            git add -A "$APP_FOLDER"
+            if git diff --staged --quiet; then
+              echo "$APP_FOLDER UI unchanged."
+              exit 0
+            fi
+            git commit -m "Deploy $APP_FOLDER UI from krmallina/$APP_FOLDER@${SOURCE_SHA}"
+            git push origin HEAD:main && exit 0
+            sleep $((i * 5))
+          done
+          echo "Could not push the $APP_FOLDER build" >&2
+          exit 1
