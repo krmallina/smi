@@ -1,0 +1,110 @@
+name: Apps Pages Build
+
+# Builds an app's console from its own repository (OWNER/<app>, or the one its .app.json names) and commits it into
+# this repository's <app>/
+# folder, next to 3axis/. Same rules as the 3axis build: commit into the branch (GitHub Pages publishes it), never a
+# direct Pages deploy; each try lays the build on the newest main. Only a new folder, or one holding .app.json (a
+# published app), is ever written.
+
+on:
+  workflow_dispatch:
+    inputs:
+      app: {description: "The app (its repository and folder name)", required: true}
+  repository_dispatch:
+    types: [app-changed]
+  schedule:
+    - cron: '45 */6 * * *'  # resync every published app, in case a dispatch was missed
+
+permissions:
+  contents: write
+
+jobs:
+  apps:
+    if: github.repository == 'krmallina/smi'
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.list.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - id: list
+        env:
+          ONE: ${{ github.event.client_payload.app || github.event.inputs.app }}
+        run: |
+          set -euo pipefail
+          if [ -n "${ONE:-}" ]; then apps="$ONE"
+          else apps="$(for f in */.app.json; do if [ -f "$f" ] && [ "$(jq -r '.built // empty' "$f")" != here ]; then dirname "$f"; fi; done | tr '\n' ' ')"; fi
+          out="["; for a in $apps; do
+            case "$a" in 3axis|data|assets|apps|docs|smi|.*) echo "::error::$a is reserved"; exit 1;; esac
+            [[ "$a" =~ ^[a-z0-9][a-z0-9-]{0,62}$ ]] || { echo "::error::bad app name $a"; exit 1; }
+            out="$out\"$a\","; done
+          echo "list=${out%,}]" >> "$GITHUB_OUTPUT"
+
+  build-commit:
+    needs: apps
+    if: needs.apps.outputs.list != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      max-parallel: 1
+      matrix:
+        app: ${{ fromJSON(needs.apps.outputs.list) }}
+    concurrency:
+      group: pages-app-${{ matrix.app }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1, path: site}
+      - id: src
+        name: The app's repository (its .app.json names it when it isn't krmallina/<app>)
+        env:
+          APP: ${{ matrix.app }}
+          ONE: ${{ github.event.client_payload.repo }}
+        run: |
+          set -euo pipefail
+          r="${ONE:-}"
+          if [ -f "site/$APP/.app.json" ] && [ "$(jq -r '.built // empty' "site/$APP/.app.json")" = here ]; then
+            echo "::error::$APP's console is built where the app is published, not here"; exit 1; fi
+          if [ -z "$r" ] && [ -f "site/$APP/.app.json" ]; then r="$(jq -r '.repo // empty' "site/$APP/.app.json")"; fi
+          r="${r:-krmallina/$APP}"
+          [[ "$r" =~ ^krmallina/[A-Za-z0-9._-]+$ ]] || { echo "::error::bad repository $r"; exit 1; }
+          echo "repo=$r" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.src.outputs.repo }}
+          ref: ${{ github.event.client_payload.sha || 'main' }}
+          token: ${{ secrets.APPS_READ_TOKEN || secrets.PRIVATE_REPO_TOKEN || secrets.THREEAXIS_READ_TOKEN }}
+          path: source
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: 'npm', cache-dependency-path: 'source/ui/package-lock.json'}
+      - name: Build the console
+        working-directory: source/ui
+        env:
+          VITE_API_BASE: https://usmini.tailde64f0.ts.net/apps/${{ matrix.app }}
+          VITE_BASE_PATH: /smi/${{ matrix.app }}/
+        run: npm ci && npm run build
+      - name: Commit the build into <app>/
+        working-directory: site
+        env:
+          APP: ${{ matrix.app }}
+          API: https://usmini.tailde64f0.ts.net/apps/${{ matrix.app }}
+          REPO: ${{ steps.src.outputs.repo }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch --depth 1 origin main
+            git reset --hard origin/main
+            if [ -e "$APP" ] && [ ! -f "$APP/.app.json" ]; then echo "::error::$APP/ isn't a published app"; exit 1; fi
+            rm -rf "$APP"
+            cp -r ../source/threeaxis/web "$APP"
+            printf '{"app":"%s","api":"%s","repo":"%s"}\n' "$APP" "$API" "$REPO" > "$APP/.app.json"
+            git add -A "$APP"
+            if git diff --staged --quiet; then echo "$APP console unchanged."; exit 0; fi
+            git commit -m "Deploy the $APP console from $REPO"
+            git push origin HEAD:main && exit 0
+            sleep $((i * 5))
+          done
+          echo "Could not push the $APP build" >&2
+          exit 1
